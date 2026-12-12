@@ -1,4 +1,3 @@
-import universityFriends from './assets/life/university-friends.jpg'
 import gsgWorkspace from './assets/life/2020-gsg-workspace.jpg'
 import codeAcademy from './assets/life/gsg-code-academy.jpg'
 import caTeam7 from './assets/life/2023-ca-team7.jpg'
@@ -47,7 +46,6 @@ export interface LifeEntry {
 }
 
 export const lifeEntries: LifeEntry[] = [
-  { images: [{ src: universityFriends, width: 1080, height: 898 }] },
   { images: [{ src: gsgWorkspace, width: 1079, height: 613 }], year: '2020' },
   { images: [{ src: codeAcademy, width: 1079, height: 809 }] },
   {
