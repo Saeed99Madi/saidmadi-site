@@ -349,5 +349,26 @@
     "avgLabel": "متوسط التقييم",
     "verified": "موثّق على Upwork",
     "viewAll": "شاهد كل التقييمات على Upwork"
+  },
+  "recognition": {
+    "kicker": "تقدير",
+    "title": "تقدير من Gaza Sky Geeks",
+    "view": "عرض",
+    "items": [
+      {
+        "title": "مدرّب فرونت إند معتمد",
+        "issuer": "Gaza Sky Geeks",
+        "date": "2025",
+        "note": "الشارة التي تمنحها GSG للمدرّبين المعتمدين لتدريس مسار الفرونت إند.",
+        "alt": "شارة Gaza Sky Geeks: مدرّب فرونت إند معتمد 2025، صادرة باسم سعيد ماضي"
+      },
+      {
+        "title": "شهادة تقدير",
+        "issuer": "Mercy Corps · Gaza Sky Geeks",
+        "date": "كانون الثاني – آذار 2025",
+        "note": "تقديرًا لمساهمتي كمدرّب في برنامج قادة الجامعات (University Lead Program) — مسار الفرونت إند. موقّعة من رند صافي (Senior Manager في GSG الضفة الغربية).",
+        "alt": "شهادة تقدير من Mercy Corps وGaza Sky Geeks لسعيد ماضي، برنامج University Lead Program مسار الفرونت إند، من كانون الثاني إلى آذار 2025"
+      }
+    ]
   }
 }

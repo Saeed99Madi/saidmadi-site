@@ -349,5 +349,26 @@
     "avgLabel": "average rating",
     "verified": "Verified on Upwork",
     "viewAll": "See all reviews on Upwork"
+  },
+  "recognition": {
+    "kicker": "Recognition",
+    "title": "Recognised by Gaza Sky Geeks",
+    "view": "View",
+    "items": [
+      {
+        "title": "Authorized Frontend Instructor",
+        "issuer": "Gaza Sky Geeks",
+        "date": "2025",
+        "note": "The badge GSG issues to instructors it has authorized to teach its frontend track.",
+        "alt": "Gaza Sky Geeks badge: Authorized Frontend Instructor 2025, issued to Said Madi"
+      },
+      {
+        "title": "Certificate of Appreciation",
+        "issuer": "Mercy Corps · Gaza Sky Geeks",
+        "date": "Jan – Mar 2025",
+        "note": "For my contribution as an instructor in the University Lead Program, Frontend Path. Signed by Rand Safi, GSG West Bank Senior Manager.",
+        "alt": "Mercy Corps and Gaza Sky Geeks Certificate of Appreciation presented to Said Madi, University Lead Program Frontend Path, January to March 2025"
+      }
+    ]
   }
 }

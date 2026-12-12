@@ -59,6 +59,9 @@ const LATIN_IN_ARABIC_OK = [
   'stack.groups', // every technology name
   'work.roles', // org names and per-role stack arrays
   'projects.items', // project names and stack arrays
+  'recognition.items[0].issuer', // Gaza Sky Geeks
+  'recognition.items[1].issuer', // Mercy Corps · Gaza Sky Geeks
+  'recognition.items[0].date', // a bare year
   'meta.switchTo',
   'meta.switchLabel',
   'contact.githubLabel',
