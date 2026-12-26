@@ -359,7 +359,9 @@
         "metaDescription": "A bouquet of sunflowers painted entirely from letters, drawn live in the browser.",
         "alt": "An animated painting of a sunflower bouquet tied with an orange ribbon, built from thousands of tiny letters, with a butterfly flying around it."
       }
-    }
+    },
+    "fullscreen": "Full screen",
+    "exitFullscreen": "Exit full screen"
   },
   "testimonials": {
     "kicker": "Client feedback",

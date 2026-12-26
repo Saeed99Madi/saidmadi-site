@@ -1,10 +1,13 @@
+import { useCallback, useEffect, useState } from 'react'
 import Box from '@mui/material/Box'
+import Button from '@mui/material/Button'
+import FullscreenIcon from '@mui/icons-material/FullscreenRounded'
 import Typography from '@mui/material/Typography'
 import Link from '@mui/material/Link'
 import ArrowIcon from '@mui/icons-material/ArrowBackRounded'
 import { useTranslation } from 'react-i18next'
 import { useDocumentLanguage } from './i18n/useDocumentLanguage'
-import { palette, fonts, scale } from './theme'
+import { palette, line, fonts, scale } from './theme'
 import { findPainting } from './paintings'
 import PageShell from './components/PageShell'
 import LivePainting from './components/LivePainting'
@@ -26,6 +29,34 @@ function Page({ slug }: { slug: NonNullable<ReturnType<typeof findPainting>>['sl
   const { t, i18n } = useTranslation()
   const isRtl = i18n.dir(i18n.resolvedLanguage ?? i18n.language) === 'rtl'
   const mono = isRtl ? fonts.arabic : fonts.mono
+
+  // Full screen: ask the browser for real fullscreen where it allows it (desktop, Android), and
+  // always cover the viewport ourselves, because iPhone Safari only does real fullscreen for video.
+  const [full, setFull] = useState(false)
+  const enter = useCallback(() => {
+    setFull(true)
+    document.documentElement.requestFullscreen?.().catch(() => {})
+  }, [])
+  const leave = useCallback(() => {
+    setFull(false)
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {})
+  }, [])
+
+  useEffect(() => {
+    if (!full) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && leave()
+    // Esc in native fullscreen exits it without a keydown; keep our state in step.
+    const onFs = () => !document.fullscreenElement && setFull(false)
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    document.addEventListener('fullscreenchange', onFs)
+    return () => {
+      document.body.style.overflow = previous
+      window.removeEventListener('keydown', onKey)
+      document.removeEventListener('fullscreenchange', onFs)
+    }
+  }, [full, leave])
 
   return (
     <PageShell homeHref="../../">
@@ -67,7 +98,7 @@ function Page({ slug }: { slug: NonNullable<ReturnType<typeof findPainting>>['sl
                 width: { xs: '100%', md: `min(560px, calc(72svh * ${painting.ratio}))` },
               }}
             >
-              <LivePainting painting={painting} maxVh={72} />
+              <LivePainting painting={painting} maxVh={72} full={full} onToggleFull={full ? leave : enter} />
             </Box>
 
             <Box>
@@ -95,7 +126,24 @@ function Page({ slug }: { slug: NonNullable<ReturnType<typeof findPainting>>['sl
               </Reveal>
               <Reveal delay={0.18}>
                 <Box sx={{ mt: { xs: 3, md: 4 } }}>
-                  <ShareButtons title={t(`${key}.title`)} />
+                  <ShareButtons
+                    title={t(`${key}.title`)}
+                    extra={
+                      <Button
+                        onClick={enter}
+                        startIcon={<FullscreenIcon />}
+                        sx={{
+                          fontSize: 13,
+                          color: palette.paper,
+                          border: '1px solid',
+                          borderColor: line.medium,
+                          '&:hover': { borderColor: palette.paper, bgcolor: 'transparent' },
+                        }}
+                      >
+                        {t('digital.fullscreen')}
+                      </Button>
+                    }
+                  />
                 </Box>
               </Reveal>
               <Reveal delay={0.22}>

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import Stack from '@mui/material/Stack'
 import Button from '@mui/material/Button'
 import Typography from '@mui/material/Typography'
@@ -15,7 +15,7 @@ const shareUrl = () => {
   return url.toString()
 }
 
-export default function ShareButtons({ title }: { title: string }) {
+export default function ShareButtons({ title, extra }: { title: string; extra?: ReactNode }) {
   const { t, i18n } = useTranslation()
   const isRtl = i18n.dir(i18n.resolvedLanguage ?? i18n.language) === 'rtl'
   const [copied, setCopied] = useState(false)
@@ -61,6 +61,7 @@ export default function ShareButtons({ title }: { title: string }) {
       <Button onClick={copy} startIcon={<LinkIcon />} sx={outlined}>
         {t('digital.copyLink')}
       </Button>
+      {extra}
       <Typography
         role="status"
         aria-live="polite"
