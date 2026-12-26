@@ -6,11 +6,6 @@ export const profile = {
   nameAr: 'سعيد ماضي',
   first: 'Said',
   last: 'Madi',
-  email: 'redacted@example.com',
-  phone: 'REDACTED PHONE',
-  phoneHref: 'REDACTED PHONE',
-  /** wa.me wants the international number with no '+' or separators. */
-  whatsapp: 'REDACTED PHONE',
   github: 'https://github.com/Saeed99Madi',
   githubHandle: 'Saeed99Madi',
   linkedin: 'https://www.linkedin.com/in/saedmadi/',

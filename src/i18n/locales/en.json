@@ -266,18 +266,14 @@
   "contact": {
     "kicker": "Contact",
     "title": "Let's build something.",
-    "body": "Open to full-stack and AI platform work — contract or full-time, remote. The fastest way to reach me is email.",
-    "emailLabel": "Email",
+    "body": "Open to full-stack and AI platform work — contract or full-time, remote. The fastest way to reach me is LinkedIn.",
     "githubLabel": "GitHub",
     "linkedinLabel": "LinkedIn",
     "upworkLabel": "Upwork",
     "instagramLabel": "Instagram",
     "facebookLabel": "Facebook",
     "basedLabel": "Based in",
-    "location": "Gaza, Palestine",
-    "phoneLabel": "Phone",
-    "whatsappLabel": "WhatsApp",
-    "whatsappMessage": "Hi Said, I saw your portfolio and I'd like to talk about a project."
+    "location": "Gaza, Palestine"
   },
   "footer": {
     "rights": "All rights reserved.",

@@ -12,14 +12,11 @@ import { useTranslation } from 'react-i18next'
 import { palette, line, fonts, monoOrArabic } from '../theme'
 import { profile, sections, pages } from '../config'
 import LanguageSwitcher from './LanguageSwitcher'
-import WhatsAppIcon from '@mui/icons-material/WhatsApp'
-import { useWhatsAppHref } from '../useWhatsApp'
 
 export default function Nav() {
   const { t, i18n } = useTranslation()
   const [solid, setSolid] = useState(false)
   const [open, setOpen] = useState(false)
-  const whatsapp = useWhatsAppHref()
   const isRtl = i18n.dir(i18n.resolvedLanguage ?? i18n.language) === 'rtl'
 
   useEffect(() => {
@@ -102,7 +99,7 @@ export default function Nav() {
             <LanguageSwitcher />
 
             <Button
-              href={`mailto:${profile.email}`}
+              href="#contact"
               variant="contained"
               sx={{
                 display: { xs: 'none', md: 'inline-flex' },
@@ -183,21 +180,13 @@ export default function Nav() {
 
           <Stack spacing={2} sx={{ pt: 4, borderTop: '1px solid', borderColor: line.soft }}>
             <Link
-              href={whatsapp}
+              href={profile.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               underline="hover"
-              sx={{ color: palette.signal, fontFamily: monoOrArabic(isRtl), fontSize: 13, display: 'inline-flex', alignItems: 'center', gap: 1 }}
+              sx={{ color: palette.signal, fontFamily: monoOrArabic(isRtl), fontSize: 13 }}
             >
-              <WhatsAppIcon sx={{ fontSize: 17 }} />
-              {t('contact.whatsappLabel')}
-            </Link>
-            <Link
-              href={`mailto:${profile.email}`}
-              underline="hover"
-              sx={{ color: palette.muted, fontFamily: fonts.mono, fontSize: 13, wordBreak: 'break-all' }}
-            >
-              {profile.email}
+              {t('contact.linkedinLabel')}
             </Link>
             <Link
               href={profile.github}

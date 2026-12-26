@@ -105,8 +105,6 @@ ${stack}
 <h2>${esc(t.contact.title)}</h2>
 <p>${esc(t.contact.body)}</p>
 <p>
-  <a href="mailto:redacted@example.com">redacted@example.com</a> ·
-  <a href="tel:REDACTED PHONE">REDACTED PHONE</a> ·
   <a href="https://github.com/Saeed99Madi">GitHub</a> ·
   <a href="https://www.linkedin.com/in/saedmadi/">LinkedIn</a> ·
   <a href="https://www.upwork.com/freelancers/~01761b751cf50bf51d">Upwork</a> ·

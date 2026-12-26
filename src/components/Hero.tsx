@@ -2,7 +2,7 @@ import Box from '@mui/material/Box'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import Button from '@mui/material/Button'
-import MailIcon from '@mui/icons-material/MailOutlineRounded'
+import LinkedInIcon from '@mui/icons-material/LinkedIn'
 import GitHubIcon from '@mui/icons-material/GitHub'
 import { alpha } from '@mui/material/styles'
 import { motion, useReducedMotion } from 'framer-motion'
@@ -138,12 +138,14 @@ export default function Hero() {
             <MotionBox {...rise(0.46, reduced)} sx={{ mt: { xs: 3, md: 4.5 } }}>
               <Stack direction="row" sx={{ flexWrap: 'wrap', alignItems: 'center', gap: { xs: 1.25, sm: 2 } }}>
                 <Button
-                  href={`mailto:${profile.email}`}
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   variant="contained"
-                  startIcon={<MailIcon />}
+                  startIcon={<LinkedInIcon />}
                   sx={{ fontSize: 13, bgcolor: palette.signal, color: palette.base, '&:hover': { bgcolor: palette.signalDeep } }}
                 >
-                  {t('contact.emailLabel')}
+                  {t('contact.linkedinLabel')}
                 </Button>
                 <Button
                   href={profile.github}

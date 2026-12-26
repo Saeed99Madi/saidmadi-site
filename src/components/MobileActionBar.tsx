@@ -1,13 +1,12 @@
 import { useEffect, useState } from 'react'
 import Box from '@mui/material/Box'
 import Link from '@mui/material/Link'
-import MailIcon from '@mui/icons-material/MailOutlineRounded'
-import WhatsAppIcon from '@mui/icons-material/WhatsApp'
+import LinkedInIcon from '@mui/icons-material/LinkedIn'
+import GitHubIcon from '@mui/icons-material/GitHub'
 import { useTranslation } from 'react-i18next'
 import { palette, line, fonts } from '../theme'
 import { profile } from '../config'
 import { useDevice } from '../hooks/useDevice'
-import { useWhatsAppHref } from '../useWhatsApp'
 
 /**
  * Touch-only: a thumb-reachable action bar that appears once the hero (which
@@ -18,7 +17,6 @@ export default function MobileActionBar() {
   const { t, i18n } = useTranslation()
   const { isPhone, isTouch } = useDevice()
   const [shown, setShown] = useState(false)
-  const whatsapp = useWhatsAppHref()
   const isRtl = i18n.dir(i18n.resolvedLanguage ?? i18n.language) === 'rtl'
 
   useEffect(() => {
@@ -59,18 +57,24 @@ export default function MobileActionBar() {
       }}
     >
       <Link
-        href={whatsapp}
+        href={profile.linkedin}
         target="_blank"
         rel="noopener noreferrer"
         underline="none"
         sx={{ ...item, bgcolor: palette.signal, color: palette.base }}
       >
-        <WhatsAppIcon sx={{ fontSize: 19 }} />
-        {t('contact.whatsappLabel')}
+        <LinkedInIcon sx={{ fontSize: 19 }} />
+        {t('contact.linkedinLabel')}
       </Link>
-      <Link href={`mailto:${profile.email}`} underline="none" sx={{ ...item, color: palette.paper }}>
-        <MailIcon sx={{ fontSize: 18 }} />
-        {t('contact.emailLabel')}
+      <Link
+        href={profile.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        underline="none"
+        sx={{ ...item, color: palette.paper }}
+      >
+        <GitHubIcon sx={{ fontSize: 18 }} />
+        {t('contact.githubLabel')}
       </Link>
     </Box>
   )

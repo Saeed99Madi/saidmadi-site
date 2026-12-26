@@ -50,7 +50,7 @@ I'm based in Gaza, Palestine, and work remotely with distributed teams. Building
 
 Open to full-stack and AI platform work, contract or full-time, remote.
 
-redacted@example.com · saidmadi.com
+saidmadi.com
 ```
 
 ---

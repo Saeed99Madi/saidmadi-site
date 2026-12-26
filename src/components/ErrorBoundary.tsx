@@ -41,10 +41,6 @@ export default class ErrorBoundary extends Component<{ children: ReactNode }, { 
           <h1 style={{ fontSize: 'clamp(1.5rem, 6vw, 2.25rem)', margin: 0 }}>Said Madi</h1>
           <p style={{ color: '#9AA0AB', marginTop: 12 }}>Something went wrong loading this page.</p>
           <p style={{ marginTop: 24 }}>
-            <a href="mailto:redacted@example.com" style={{ color: '#E9A23B' }}>
-              redacted@example.com
-            </a>
-            <br />
             <a href="https://github.com/Saeed99Madi" style={{ color: '#E9A23B' }}>
               github.com/Saeed99Madi
             </a>
