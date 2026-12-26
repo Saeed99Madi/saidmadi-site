@@ -339,12 +339,27 @@
   },
   "digital": {
     "metaTitle": "Digital Painting — Said Madi",
-    "metaDescription": "A bouquet of sunflowers painted entirely from letters, drawn live in the browser.",
+    "metaDescription": "Paintings drawn in code, live in the browser. Every painting has its own page and its own link to share.",
     "kicker": "Digital Painting",
-    "title": "A bouquet made of letters",
-    "intro": "Every petal, leaf and ribbon is made of tiny letters, drawn in real time. Tap the painting to play it again.",
-    "alt": "An animated painting of a sunflower bouquet tied with an orange ribbon, built from thousands of tiny letters, with a butterfly flying around it.",
-    "backHome": "Back to the portfolio"
+    "title": "Paintings made of code",
+    "intro": "Each piece is drawn live in your browser. Every painting has its own page and its own link, so you can share one directly.",
+    "backHome": "Back to the portfolio",
+    "allPaintings": "All paintings",
+    "open": "Open painting",
+    "share": "Share",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied",
+    "replay": "Tap the painting to play it again.",
+    "paintings": {
+      "bouquet": {
+        "title": "A bouquet made of letters",
+        "caption": "Sunflowers built from tiny letters.",
+        "description": "Every petal, leaf and ribbon is made of tiny letters, drawn in real time. A butterfly flies in, the bouquet grows, and a ribbon ties it together.",
+        "metaTitle": "A bouquet made of letters — Said Madi",
+        "metaDescription": "A bouquet of sunflowers painted entirely from letters, drawn live in the browser.",
+        "alt": "An animated painting of a sunflower bouquet tied with an orange ribbon, built from thousands of tiny letters, with a butterfly flying around it."
+      }
+    }
   },
   "testimonials": {
     "kicker": "Client feedback",

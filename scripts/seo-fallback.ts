@@ -40,7 +40,11 @@ interface Locale {
   stack: { title: string; groups: { name: string; items: string[] }[] }
   contact: { title: string; body: string }
   life: { title: string; intro: string; entries: { title: string; caption: string }[] }
-  digital: { title: string; intro: string; alt: string }
+  digital: {
+    title: string
+    intro: string
+    paintings: Record<string, { title: string; caption: string; description: string; alt: string }>
+  }
 }
 
 const esc = (s: string) =>
@@ -127,10 +131,22 @@ ${entries}
 }
 
 function digitalFallback(t: Locale): string {
+  const items = Object.entries(t.digital.paintings)
+    .map(([slug, p]) => `<article><h2><a href="./${slug}/">${esc(p.title)}</a></h2><p>${esc(p.caption)}</p></article>`)
+    .join('\n')
   return `<h1>${esc(t.digital.title)} — Said Madi</h1>
 <p>${esc(t.digital.intro)}</p>
-<p>${esc(t.digital.alt)}</p>
+${items}
 <p><a href="../">Back to the portfolio</a></p>`
+}
+
+function paintingFallback(t: Locale, slug: string): string {
+  const p = t.digital.paintings[slug]
+  if (!p) return ''
+  return `<h1>${esc(p.title)} — Said Madi</h1>
+<p>${esc(p.description)}</p>
+<p>${esc(p.alt)}</p>
+<p><a href="../">All paintings</a> · <a href="../../">Back to the portfolio</a></p>`
 }
 
 export function seoFallback({
@@ -160,18 +176,19 @@ export function seoFallback({
       order: 'post',
       handler(html, ctx) {
         const isLife = ctx.path.includes('life/')
-        const isDigital = ctx.path.includes('digital/')
-        const path = isLife ? 'life/' : isDigital ? 'digital/' : ''
+        const painting = /digital\/([^/]+)\//.exec(ctx.path)?.[1]
+        const isDigital = ctx.path.includes('digital/') && !painting
+        const path = isLife ? 'life/' : painting ? `digital/${painting}/` : isDigital ? 'digital/' : ''
 
         const portraitFile = Object.keys(ctx.bundle ?? {}).find((f) =>
           /(^|\/)portrait-[^/]*\.(jpg|jpeg|png|webp|avif)$/.test(f),
         )
         const portrait = portraitFile ? `${assetBase}${portraitFile}` : null
-        if (!isLife && !isDigital && !portrait) {
+        if (!isLife && !isDigital && !painting && !portrait) {
           this.warn('seo-fallback: portrait asset not found; the fallback will have no image')
         }
 
-        const body = isLife ? lifeFallback(locale) : isDigital ? digitalFallback(locale) : homeFallback(locale, portrait)
+        const body = isLife ? lifeFallback(locale) : painting ? paintingFallback(locale, painting) : isDigital ? digitalFallback(locale) : homeFallback(locale, portrait)
 
         // hreflang belongs in the head as well as the sitemap: the sitemap is
         // a hint Google may not have crawled yet, the head is authoritative on

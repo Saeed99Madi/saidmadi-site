@@ -28,7 +28,8 @@ export default defineConfig(({ command, mode }) => {
     plugins: [
       react(),
       seoFallback({ siteUrl, languages: ['en', 'ar'], base }),
-      siteFiles({ siteUrl, languages: ['en', 'ar'], paths: ['', 'life/', 'digital/'] }),
+      siteFiles({ siteUrl, languages: ['en', 'ar'], // New painting? Add its page below, its input here, and its entry in src/paintings.ts.
+      paths: ['', 'life/', 'digital/', 'digital/bouquet/'] }),
     ],
     build: {
       rollupOptions: {
@@ -37,6 +38,7 @@ export default defineConfig(({ command, mode }) => {
           main: resolve(__dirname, 'index.html'),
           life: resolve(__dirname, 'life/index.html'),
           digital: resolve(__dirname, 'digital/index.html'),
+          'digital-bouquet': resolve(__dirname, 'digital/bouquet/index.html'),
         },
         output: {
           manualChunks(id) {
