@@ -40,6 +40,7 @@ interface Locale {
   stack: { title: string; groups: { name: string; items: string[] }[] }
   contact: { title: string; body: string }
   life: { title: string; intro: string; entries: { title: string; caption: string }[] }
+  digital: { title: string; intro: string; alt: string }
 }
 
 const esc = (s: string) =>
@@ -111,7 +112,7 @@ ${stack}
   <a href="https://www.instagram.com/said.madi.99">Instagram</a> ·
   <a href="https://www.facebook.com/saed.madi.94">Facebook</a>
 </p>
-<p><a href="./life/">Life — the road here</a></p>`
+<p><a href="./life/">Life — the road here</a> · <a href="./digital/">Digital Painting</a></p>`
 }
 
 function lifeFallback(t: Locale): string {
@@ -122,6 +123,13 @@ function lifeFallback(t: Locale): string {
   return `<h1>${esc(t.life.title)} — Said Madi</h1>
 <p>${esc(t.life.intro)}</p>
 ${entries}
+<p><a href="../">Back to the portfolio</a></p>`
+}
+
+function digitalFallback(t: Locale): string {
+  return `<h1>${esc(t.digital.title)} — Said Madi</h1>
+<p>${esc(t.digital.intro)}</p>
+<p>${esc(t.digital.alt)}</p>
 <p><a href="../">Back to the portfolio</a></p>`
 }
 
@@ -152,17 +160,18 @@ export function seoFallback({
       order: 'post',
       handler(html, ctx) {
         const isLife = ctx.path.includes('life/')
-        const path = isLife ? 'life/' : ''
+        const isDigital = ctx.path.includes('digital/')
+        const path = isLife ? 'life/' : isDigital ? 'digital/' : ''
 
         const portraitFile = Object.keys(ctx.bundle ?? {}).find((f) =>
           /(^|\/)portrait-[^/]*\.(jpg|jpeg|png|webp|avif)$/.test(f),
         )
         const portrait = portraitFile ? `${assetBase}${portraitFile}` : null
-        if (!isLife && !portrait) {
+        if (!isLife && !isDigital && !portrait) {
           this.warn('seo-fallback: portrait asset not found; the fallback will have no image')
         }
 
-        const body = isLife ? lifeFallback(locale) : homeFallback(locale, portrait)
+        const body = isLife ? lifeFallback(locale) : isDigital ? digitalFallback(locale) : homeFallback(locale, portrait)
 
         // hreflang belongs in the head as well as the sitemap: the sitemap is
         // a hint Google may not have crawled yet, the head is authoritative on

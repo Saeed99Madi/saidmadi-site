@@ -28,14 +28,15 @@ export default defineConfig(({ command, mode }) => {
     plugins: [
       react(),
       seoFallback({ siteUrl, languages: ['en', 'ar'], base }),
-      siteFiles({ siteUrl, languages: ['en', 'ar'], paths: ['', 'life/'] }),
+      siteFiles({ siteUrl, languages: ['en', 'ar'], paths: ['', 'life/', 'digital/'] }),
     ],
     build: {
       rollupOptions: {
-        // Two pages: the portfolio at / and the Life timeline at /life/.
+        // Three pages: the portfolio at /, the Life timeline at /life/ and the Digital Painting at /digital/.
         input: {
           main: resolve(__dirname, 'index.html'),
           life: resolve(__dirname, 'life/index.html'),
+          digital: resolve(__dirname, 'digital/index.html'),
         },
         output: {
           manualChunks(id) {

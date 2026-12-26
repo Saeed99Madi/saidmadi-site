@@ -17,7 +17,8 @@
     "language": "Language",
     "skipToContent": "Skip to content",
     "life": "Life",
-    "testimonials": "Reviews"
+    "testimonials": "Reviews",
+    "digital": "Digital Painting"
   },
   "hero": {
     "location": "Gaza, Palestine",
@@ -335,6 +336,15 @@
     "backHome": "Back to the portfolio",
     "metaTitle": "Life — Said Madi",
     "metaDescription": "Photographs and moments from the years behind the work — university in Gaza, Gaza Sky Geeks, teaching, the family farm, and now."
+  },
+  "digital": {
+    "metaTitle": "Digital Painting — Said Madi",
+    "metaDescription": "A bouquet of sunflowers painted entirely from letters, drawn live in the browser.",
+    "kicker": "Digital Painting",
+    "title": "A bouquet made of letters",
+    "intro": "Every petal, leaf and ribbon is made of tiny letters, drawn in real time. Tap the painting to play it again.",
+    "alt": "An animated painting of a sunflower bouquet tied with an orange ribbon, built from thousands of tiny letters, with a butterfly flying around it.",
+    "backHome": "Back to the portfolio"
   },
   "testimonials": {
     "kicker": "Client feedback",
