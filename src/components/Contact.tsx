@@ -6,8 +6,6 @@ import Button from '@mui/material/Button'
 import GitHubIcon from '@mui/icons-material/GitHub'
 import LinkedInIcon from '@mui/icons-material/LinkedIn'
 import WorkIcon from '@mui/icons-material/WorkOutlineRounded'
-import InstagramIcon from '@mui/icons-material/Instagram'
-import FacebookIcon from '@mui/icons-material/Facebook'
 import ArrowIcon from '@mui/icons-material/ArrowOutwardRounded'
 import { useTranslation } from 'react-i18next'
 import { palette, line, fonts, scale } from '../theme'
@@ -23,8 +21,6 @@ export default function Contact() {
   const links = [
     { label: t('contact.githubLabel'), href: profile.github, icon: <GitHubIcon sx={{ fontSize: 18 }} /> },
     { label: t('contact.upworkLabel'), href: profile.upwork, icon: <WorkIcon sx={{ fontSize: 18 }} /> },
-    { label: t('contact.instagramLabel'), href: profile.instagram, icon: <InstagramIcon sx={{ fontSize: 18 }} /> },
-    { label: t('contact.facebookLabel'), href: profile.facebook, icon: <FacebookIcon sx={{ fontSize: 18 }} /> },
   ]
 
   return (

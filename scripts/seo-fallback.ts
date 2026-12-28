@@ -112,9 +112,7 @@ ${stack}
 <p>
   <a href="https://github.com/Saeed99Madi">GitHub</a> ·
   <a href="https://www.linkedin.com/in/saedmadi/">LinkedIn</a> ·
-  <a href="https://www.upwork.com/freelancers/~01761b751cf50bf51d">Upwork</a> ·
-  <a href="https://www.instagram.com/said.madi.99">Instagram</a> ·
-  <a href="https://www.facebook.com/saed.madi.94">Facebook</a>
+  <a href="https://www.upwork.com/freelancers/~01761b751cf50bf51d">Upwork</a>
 </p>
 <p><a href="./life/">Life — the road here</a> · <a href="./digital/">Digital Painting</a></p>`
 }
